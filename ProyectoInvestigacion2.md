@@ -1,21 +1,34 @@
+## Consulta Higher Order Functions
+
 ### Funciones Implementadas
 -Calcula la integral de una función en un intervalo dado mediante la Regla de Simpson.
 
-```def aplicarIntegracion(funcion: Double => Double, limiteInferior: Double, limiteSuperior: Double): Double = {```
+```Scala
+def aplicarIntegracion(funcion: Double => Double, limiteInferior: Double, limiteSuperior: Double): Double = {
+  val puntoCentral: Double = (limiteInferior + limiteSuperior) / 2
+  val inicioFuncion: Double = limiteInferior
+  val finFuncion: Double = limiteSuperior
+  ((limiteSuperior - limiteInferior) * (funcion(inicioFuncion) + 4 * funcion(puntoCentral) + funcion(finFuncion))) / 6
+}
+
+```
+**El tipo de dato que devolverá la función integración**
+
+-La función integracion devuelve un número de tipo Double,
 
 **Parámetros:**
-
-* funcion: La función matemática que se desea integrar.
 
 * limiteInferior: Extremo inferior del intervalo de integración.
 
 * limiteSuperior: Extremo superior del intervalo de integración.
 
-### Erro Absoluto
+### Error que se presenta en cada aproximación
 
 -Calcula el error absoluto entre un valor esperado y el obtenido.
 
-```def errorAbsoluto(esperado: Double, obtenido: Double): Double = Math.abs(esperado - obtenido)```
+```Scala
+def errorAbsoluto(esperado: Double, obtenido: Double): Double = Math.abs(esperado - obtenido)
+```
 
 Parámetros:
 * esperado: Valor teórico o exacto de referencia.
@@ -24,7 +37,8 @@ Parámetros:
 
 ### Código Completo
 
-```// Función para integrar
+```Scala
+// Función para integrar
 def aplicarIntegracion(funcion: Double => Double, limiteInferior: Double, limiteSuperior: Double): Double = {
   val puntoCentral: Double = (limiteInferior + limiteSuperior) / 2
   val inicioFuncion: Double = limiteInferior
